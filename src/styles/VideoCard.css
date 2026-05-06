@@ -1,0 +1,199 @@
+/* Video Card */
+.video-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.video-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+  .video-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Thumbnail Container */
+.video-thumbnail-container {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 aspect ratio */
+  background: #f0f0f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  .video-thumbnail-container {
+    background: #1a1a1a;
+  }
+}
+
+.video-thumbnail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-thumbnail-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+  color: #999;
+}
+
+@media (prefers-color-scheme: dark) {
+  .video-thumbnail-placeholder {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    color: #555;
+  }
+}
+
+.video-thumbnail-placeholder svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* Video Duration Badge */
+.video-duration {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 6px;
+  border-radius: 2px;
+  backdrop-filter: blur(4px);
+}
+
+/* Overlay Effect on Hover */
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.2s ease;
+}
+
+.video-card:hover .video-overlay {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Video Info */
+.video-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 4px;
+}
+
+/* Video Title */
+.video-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--text-h);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+  transition: color 0.2s;
+}
+
+.video-card:hover .video-title {
+  color: #030303;
+}
+
+@media (prefers-color-scheme: dark) {
+  .video-card:hover .video-title {
+    color: #f1f1f1;
+  }
+}
+
+/* Channel Title */
+.video-channel {
+  font-size: 12px;
+  color: var(--text);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Video Stats */
+.video-stats {
+  display: flex;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text);
+  flex-wrap: wrap;
+}
+
+.video-views::after {
+  content: ' • ';
+  margin: 0 2px;
+}
+
+.video-views {
+  white-space: nowrap;
+}
+
+.video-date {
+  white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .video-card {
+    gap: 8px;
+  }
+
+  .video-title {
+    font-size: 13px;
+  }
+
+  .video-channel {
+    font-size: 11px;
+  }
+
+  .video-stats {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-title {
+    font-size: 12px;
+  }
+
+  .video-channel {
+    font-size: 11px;
+  }
+}
